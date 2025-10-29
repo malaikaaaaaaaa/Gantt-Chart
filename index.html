@@ -5,9 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gantt Chart - Online Food Ordering App</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+        
         body {
             margin: 0;
-            padding: 20px;
+            padding: 10px;
             background: linear-gradient(to bottom right, #eff6ff, #e0e7ff);
             font-family: Arial, sans-serif;
             display: flex;
@@ -18,9 +22,9 @@
         
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             background: white;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             width: 100%;
@@ -30,27 +34,126 @@
         .header h1 {
             color: #1e3a8a;
             margin: 0 0 10px 0;
-            font-size: 28px;
+            font-size: clamp(18px, 5vw, 28px);
         }
         
         .header h2 {
             color: #3b82f6;
             margin: 0;
-            font-size: 20px;
+            font-size: clamp(14px, 4vw, 20px);
             font-weight: normal;
-           
         }
         
         .chart-container {
             background: white;
-            padding: 30px;
+            padding: 15px;
             border-radius: 10px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 1300px;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .svg-wrapper {
+            min-width: 800px;
+            width: 100%;
         }
         
         svg {
             display: block;
+            width: 100%;
+            height: auto;
+        }
+        
+        .scroll-hint {
+            display: none;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 10px;
+            padding: 8px;
+            background: #f3f4f6;
+            border-radius: 5px;
+        }
+        
+        /* Tablet styles */
+        @media (max-width: 1024px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .chart-container {
+                padding: 20px;
+            }
+            
+            .svg-wrapper {
+                min-width: 1000px;
+            }
+        }
+        
+        /* Mobile styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .chart-container {
+                padding: 10px;
+            }
+            
+            .scroll-hint {
+                display: block;
+            }
+            
+            .svg-wrapper {
+                min-width: 1100px;
+            }
+        }
+        
+        /* Small mobile styles */
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            
+            .header {
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+            
+            .chart-container {
+                padding: 8px;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .scroll-hint {
+                display: none;
+            }
+            
+            .chart-container {
+                box-shadow: none;
+                overflow: visible;
+            }
+            
+            svg {
+                max-width: 100%;
+            }
         }
     </style>
 </head>
@@ -61,170 +164,172 @@
     </div>
     
     <div class="chart-container">
-        <svg width="1300" height="440">
-            <!-- Header Row -->
-            <rect x="0" y="0" width="1050" height="40" fill="#1e40af" />
-            <text x="125" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Task Name</text>
-            
-            <!-- Week Headers -->
-            <text x="330" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W1</text>
-            <text x="410" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W2</text>
-            <text x="490" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W3</text>
-            <text x="570" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W4</text>
-            <text x="650" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W5</text>
-            <text x="730" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W6</text>
-            <text x="810" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W7</text>
-            <text x="890" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W8</text>
-            <text x="970" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W9</text>
-            <text x="1030" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W10</text>
-            
-            <!-- Task 1: Requirements Gathering -->
-            <rect x="0" y="40" width="250" height="40" fill="#f3f4f6" />
-            <text x="10" y="65" fill="#1f2937" font-size="12" font-weight="500">Requirements Gathering</text>
-            <!-- Grid cells -->
-            <rect x="250" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <!-- Task bar -->
-            <rect x="255" y="48" width="70" height="24" fill="#3b82f6" rx="4" />
-            <text x="290" y="65" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1w</text>
-            
-            <!-- Task 2: Design Phase -->
-            <rect x="0" y="80" width="250" height="40" fill="#e5e7eb" />
-            <text x="10" y="105" fill="#1f2937" font-size="12" font-weight="500">Design Phase</text>
-            <rect x="250" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="335" y="88" width="150" height="24" fill="#3b82f6" rx="4" />
-            <text x="410" y="105" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
-            
-            <!-- Task 3: User Management Module -->
-            <rect x="0" y="120" width="250" height="40" fill="#f3f4f6" />
-            <text x="10" y="145" fill="#1f2937" font-size="12" font-weight="500">User Management Module</text>
-            <rect x="250" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="495" y="128" width="150" height="24" fill="#3b82f6" rx="4" />
-            <text x="570" y="145" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
-            
-            <!-- Task 4: Menu Management Module -->
-            <rect x="0" y="160" width="250" height="40" fill="#e5e7eb" />
-            <text x="10" y="185" fill="#1f2937" font-size="12" font-weight="500">Menu Management Module</text>
-            <rect x="250" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="495" y="168" width="150" height="24" fill="#3b82f6" rx="4" />
-            <text x="570" y="185" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
-            
-            <!-- Task 5: Cart Module -->
-            <rect x="0" y="200" width="250" height="40" fill="#f3f4f6" />
-            <text x="10" y="225" fill="#1f2937" font-size="12" font-weight="500">Cart Module</text>
-            <rect x="250" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="495" y="208" width="70" height="24" fill="#3b82f6" rx="4" />
-            <text x="530" y="225" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1w</text>
-            
-            <!-- Task 6: Payment Module -->
-            <rect x="0" y="240" width="250" height="40" fill="#e5e7eb" />
-            <text x="10" y="265" fill="#1f2937" font-size="12" font-weight="500">Payment Module</text>
-            <rect x="250" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="655" y="248" width="150" height="24" fill="#3b82f6" rx="4" />
-            <text x="730" y="265" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
-            
-            <!-- Task 7: Admin Panel -->
-            <rect x="0" y="280" width="250" height="40" fill="#f3f4f6" />
-            <text x="10" y="305" fill="#1f2937" font-size="12" font-weight="500">Admin Panel</text>
-            <rect x="250" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="655" y="288" width="150" height="24" fill="#3b82f6" rx="4" />
-            <text x="730" y="305" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
-            
-            <!-- Task 8: Testing Phase -->
-            <rect x="0" y="320" width="250" height="40" fill="#e5e7eb" />
-            <text x="10" y="345" fill="#1f2937" font-size="12" font-weight="500">Testing Phase</text>
-            <rect x="250" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="815" y="328" width="150" height="24" fill="#3b82f6" rx="4" />
-            <text x="890" y="345" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
-            
-            <!-- Task 9: Deployment -->
-            <rect x="0" y="360" width="250" height="40" fill="#f3f4f6" />
-            <text x="10" y="385" fill="#1f2937" font-size="12" font-weight="500">Deployment</text>
-            <rect x="250" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="330" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="410" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="490" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="570" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="650" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="730" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="810" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="890" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="970" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
-            <rect x="975" y="368" width="70" height="24" fill="#3b82f6" rx="4" />
-            <text x="1010" y="385" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1w</text>
-        </svg>
+        <div class="svg-wrapper">
+            <svg viewBox="0 0 1300 440" preserveAspectRatio="xMinYMin meet">
+                <!-- Header Row -->
+                <rect x="0" y="0" width="1050" height="40" fill="#1e40af" />
+                <text x="125" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Task Name</text>
+                
+                <!-- Week Headers -->
+                <text x="330" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W1</text>
+                <text x="410" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W2</text>
+                <text x="490" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W3</text>
+                <text x="570" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W4</text>
+                <text x="650" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W5</text>
+                <text x="730" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W6</text>
+                <text x="810" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W7</text>
+                <text x="890" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W8</text>
+                <text x="970" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W9</text>
+                <text x="1030" y="25" text-anchor="middle" fill="white" font-weight="bold" font-size="12">W10</text>
+                
+                <!-- Task 1: Requirements Gathering -->
+                <rect x="0" y="40" width="250" height="40" fill="#f3f4f6" />
+                <text x="10" y="65" fill="#1f2937" font-size="12" font-weight="500">Requirements Gathering</text>
+                <!-- Grid cells -->
+                <rect x="250" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="40" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <!-- Task bar -->
+                <rect x="255" y="48" width="70" height="24" fill="#3b82f6" rx="4" />
+                <text x="290" y="65" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1w</text>
+                
+                <!-- Task 2: Design Phase -->
+                <rect x="0" y="80" width="250" height="40" fill="#e5e7eb" />
+                <text x="10" y="105" fill="#1f2937" font-size="12" font-weight="500">Design Phase</text>
+                <rect x="250" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="80" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="335" y="88" width="150" height="24" fill="#3b82f6" rx="4" />
+                <text x="410" y="105" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
+                
+                <!-- Task 3: User Management Module -->
+                <rect x="0" y="120" width="250" height="40" fill="#f3f4f6" />
+                <text x="10" y="145" fill="#1f2937" font-size="12" font-weight="500">User Management Module</text>
+                <rect x="250" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="120" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="495" y="128" width="150" height="24" fill="#3b82f6" rx="4" />
+                <text x="570" y="145" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
+                
+                <!-- Task 4: Menu Management Module -->
+                <rect x="0" y="160" width="250" height="40" fill="#e5e7eb" />
+                <text x="10" y="185" fill="#1f2937" font-size="12" font-weight="500">Menu Management Module</text>
+                <rect x="250" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="160" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="495" y="168" width="150" height="24" fill="#3b82f6" rx="4" />
+                <text x="570" y="185" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
+                
+                <!-- Task 5: Cart Module -->
+                <rect x="0" y="200" width="250" height="40" fill="#f3f4f6" />
+                <text x="10" y="225" fill="#1f2937" font-size="12" font-weight="500">Cart Module</text>
+                <rect x="250" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="200" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="495" y="208" width="70" height="24" fill="#3b82f6" rx="4" />
+                <text x="530" y="225" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1w</text>
+                
+                <!-- Task 6: Payment Module -->
+                <rect x="0" y="240" width="250" height="40" fill="#e5e7eb" />
+                <text x="10" y="265" fill="#1f2937" font-size="12" font-weight="500">Payment Module</text>
+                <rect x="250" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="240" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="655" y="248" width="150" height="24" fill="#3b82f6" rx="4" />
+                <text x="730" y="265" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
+                
+                <!-- Task 7: Admin Panel -->
+                <rect x="0" y="280" width="250" height="40" fill="#f3f4f6" />
+                <text x="10" y="305" fill="#1f2937" font-size="12" font-weight="500">Admin Panel</text>
+                <rect x="250" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="280" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="655" y="288" width="150" height="24" fill="#3b82f6" rx="4" />
+                <text x="730" y="305" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
+                
+                <!-- Task 8: Testing Phase -->
+                <rect x="0" y="320" width="250" height="40" fill="#e5e7eb" />
+                <text x="10" y="345" fill="#1f2937" font-size="12" font-weight="500">Testing Phase</text>
+                <rect x="250" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="320" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="815" y="328" width="150" height="24" fill="#3b82f6" rx="4" />
+                <text x="890" y="345" text-anchor="middle" fill="white" font-size="11" font-weight="bold">2w</text>
+                
+                <!-- Task 9: Deployment -->
+                <rect x="0" y="360" width="250" height="40" fill="#f3f4f6" />
+                <text x="10" y="385" fill="#1f2937" font-size="12" font-weight="500">Deployment</text>
+                <rect x="250" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="330" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="410" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="490" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="570" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="650" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="730" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="810" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="890" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="970" y="360" width="80" height="40" fill="none" stroke="#d1d5db" stroke-width="1" />
+                <rect x="975" y="368" width="70" height="24" fill="#3b82f6" rx="4" />
+                <text x="1010" y="385" text-anchor="middle" fill="white" font-size="11" font-weight="bold">1w</text>
+            </svg>
+        </div>
+        <div class="scroll-hint">← Swipe to view full schedule →</div>
     </div>
-    
 </body>
 </html>
